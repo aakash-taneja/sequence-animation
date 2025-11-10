@@ -36,25 +36,21 @@
         const Images = [];
         let imageLoaded = 0;
         function preLoadImages() {
-            for (var i = 1; i <= frames.maxIndex; i++) {
-                const img = new Image();
-                const imageUrl = `./Frames/frame_${i.toString().padStart(4, "0")}.jpg`;
-                img.src = imageUrl;
-                img.onload =
-                    () => {
-                        imageLoaded++;
-                        // console.log(imageLoaded)
-                        if (imageLoaded == frames.maxIndex) {
-                            // console.log("all images were loaded")
-                            LoadImage(frames.currentIndex);
-                            // console.log(frames.currentIndex)
-                            startAnimation();
-                        }
-                        Images.push(img)
-
-                    }
+    for (var i = 1; i <= frames.maxIndex; i++) {
+        const img = new Image();
+        const imageUrl = `./Frames/frame_${i.toString().padStart(4, "0")}.jpg`;
+        const index = i - 1; // Store the correct index
+        img.src = imageUrl;
+        img.onload = () => {
+            imageLoaded++;
+            Images[index] = img; // Store at correct position instead of pushing
+            if (imageLoaded == frames.maxIndex) {
+                LoadImage(frames.currentIndex);
+                startAnimation();
             }
         }
+    }
+}
 
         function LoadImage(index) {
             const img = Images[index];
